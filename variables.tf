@@ -91,11 +91,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.imagebuilder_image_recipes : (
+        v.user_data_base64 == null || ((length(v.user_data_base64) >= 1 && length(v.user_data_base64) <= 21847))
+      )
+    ])
+    error_message = "all of: must be between 1 and 21847 characters (1 further check(s) enforced by the provider, not mirrored here)"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.imagebuilder_image_recipes : (
         v.working_directory == null || (length(v.working_directory) >= 1 && length(v.working_directory) <= 1024)
       )
     ])
     error_message = "must be between 1 and 1024 characters"
   }
-  # Note: 16 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 15 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
